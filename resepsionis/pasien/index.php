@@ -2,7 +2,7 @@
 require_once "../../config/database.php";
 require_once "../../includes/auth.php";
 
-require_role('resepsionis');
+require_role_any($allowedRoles ?? ['resepsionis']);
 
 $cari = trim($_GET['cari'] ?? '');
 
@@ -29,6 +29,7 @@ if ($cari !== '') {
 }
 
 $user = $_SESSION['user'];
+$flash = flash_get();
 ?>
 
 <!DOCTYPE html>
@@ -117,6 +118,10 @@ $user = $_SESSION['user'];
                 <p>Kelola informasi pasien yang terdaftar di SIMAK.</p>
             </div>
 
+            <?php if ($flash): ?>
+                <div class="alert alert-<?= e($flash['type']) ?>"><?= e($flash['message']) ?></div>
+            <?php endif; ?>
+
             <div class="dashboard-card">
 
                 <a href="tambah.php" class="action-button">
@@ -161,6 +166,9 @@ $user = $_SESSION['user'];
 
                                         <td>
                                             <?= htmlspecialchars($row['nama_lengkap']) ?>
+                                            <?php if (empty($row['user_id'])): ?>
+                                                <br><small style="color:#8492a6;">Belum punya akun</small>
+                                            <?php endif; ?>
                                         </td>
 
                                         <td>
@@ -174,12 +182,19 @@ $user = $_SESSION['user'];
                                         </td>
 
                                         <td>
+                                            <?php if ($_SESSION['user']['role'] === 'resepsionis'): ?>
+                                                <a class="action-button"
+                                                    href="../pendaftaran/tambah.php?pasien_id=<?= (int)$row['id'] ?>">
+                                                    Daftarkan
+                                                </a>
+                                            <?php endif; ?>
                                             <a class="action-button"
                                                 href="edit.php?id=<?= (int)$row['id'] ?>">
                                                 Edit
                                             </a>
 
                                             <form action="hapus.php" method="POST" style="display:inline;">
+                                                <?= csrf_field() ?>
                                                 <input type="hidden" name="id" value="<?= (int)$row['id'] ?>">
                                                 <button type="submit"
                                                 class="action-button delete-button"

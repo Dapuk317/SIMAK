@@ -152,6 +152,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <?php if (isset($_GET['daftar']) && $_GET['daftar'] === 'berhasil'): ?>
     <p style="color: green;">
         Registrasi berhasil! Silakan login menggunakan akun Anda.
+        <?php if (isset($_GET['tertaut'])): ?><br>Akun Anda telah ditautkan ke riwayat pasien yang sudah ada.<?php endif; ?>
+    </p>
+    <?php endif; ?>
+
+    <?php if (isset($_GET['sesi']) && $_GET['sesi'] === 'berakhir'): ?>
+    <p style="color: #b42318;">
+        Sesi Anda telah berakhir atau akun dinonaktifkan. Silakan masuk kembali.
     </p>
     <?php endif; ?>
 

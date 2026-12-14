@@ -2,12 +2,14 @@
 require_once "../../config/database.php";
 require_once "../../includes/auth.php";
 
-require_role('resepsionis');
+require_role_any($allowedRoles ?? ['resepsionis']);
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header("Location: index.php");
     exit;
 }
+
+csrf_require();
 
 $id = filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT);
 
@@ -28,12 +30,15 @@ $cek->execute();
 $total = $cek->get_result()->fetch_assoc()['total'];
 
 if ($total > 0) {
-    die("Pasien tidak dapat dihapus karena sudah memiliki riwayat pendaftaran.");
+    flash_set('error', 'Pasien tidak dapat dihapus karena sudah memiliki riwayat pendaftaran.');
+    header("Location: index.php");
+    exit;
 }
 
 $hapus = $conn->prepare("DELETE FROM pasien WHERE id = ?");
 $hapus->bind_param("i", $id);
 $hapus->execute();
+flash_set('success', 'Data pasien berhasil dihapus.');
 
 header("Location: index.php");
 exit;

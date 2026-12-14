@@ -2,24 +2,29 @@
 require_once "../../config/database.php";
 require_once "../../includes/auth.php";
 
-require_role('resepsionis');
+require_role_any($allowedRoles ?? ['resepsionis']);
 
 $error = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
+    csrf_require();
+
     $nama = trim($_POST['nama_lengkap'] ?? '');
     $nik = trim($_POST['nik'] ?? '');
-    $tanggal = $_POST['tanggal_lahir'] ?: null;
-    $jenis = $_POST['jenis_kelamin'] ?: null;
+    $nik = ($nik === '') ? null : $nik;
+    $tanggal = ($_POST['tanggal_lahir'] ?? '') ?: null;
+    $jenis = ($_POST['jenis_kelamin'] ?? '') ?: null;
     $telepon = trim($_POST['nomor_telepon'] ?? '');
     $email = trim($_POST['email'] ?? '');
     $alamat = trim($_POST['alamat'] ?? '');
 
     if ($nama === '') {
         $error = 'Nama pasien wajib diisi.';
+    } elseif ($nik !== null && !preg_match('/^\d{16}$/', $nik)) {
+        $error = 'NIK harus 16 digit angka (kosongkan bila tidak ada).';
     } else {
-        $nomorRM = 'RM' . date('ymdHis') . random_int(10, 99);
+        $nomorRM = buat_nomor_rm($conn);
 
         $stmt = $conn->prepare("
             INSERT INTO pasien
@@ -44,7 +49,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             header("Location: index.php");
             exit;
         } else {
-            $error = 'Gagal menyimpan pasien: ' . $stmt->error;
+            $error = ($stmt->errno === 1062)
+                ? 'NIK sudah terdaftar pada pasien lain.'
+                : 'Gagal menyimpan pasien. Coba lagi.';
         }
     }
 }
@@ -125,6 +132,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <?php endif; ?>
 
                 <form method="POST">
+                    <?= csrf_field() ?>
 
                     <div class="form-group">
                         <label>Nama Lengkap *</label>
