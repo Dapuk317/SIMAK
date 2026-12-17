@@ -3,9 +3,9 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 06, 2026 at 07:45 AM
--- Server version: 10.4.32-MariaDB
--- PHP Version: 8.1.25
+-- Waktu pembuatan: 16 Des 2026 pada 13.10
+-- Versi server: 10.4.32-MariaDB
+-- Versi PHP: 8.0.30
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -18,13 +18,13 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Database: `sim_klinik` (nama bebas, lihat config/database.php)
+-- Database: `sim_klinik`
 --
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `detail_diagnosis`
+-- Struktur dari tabel `detail_diagnosis`
 --
 
 CREATE TABLE `detail_diagnosis` (
@@ -36,10 +36,17 @@ CREATE TABLE `detail_diagnosis` (
   `catatan_diagnosis` text DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+--
+-- Dumping data untuk tabel `detail_diagnosis`
+--
+
+INSERT INTO `detail_diagnosis` (`id`, `rekam_medis_id`, `icd10_code_id`, `urutan`, `diagnosis_utama`, `catatan_diagnosis`) VALUES
+(1, 1, 1561, 1, 1, NULL);
+
 -- --------------------------------------------------------
 
 --
--- Table structure for table `detail_pembayaran`
+-- Struktur dari tabel `detail_pembayaran`
 --
 
 CREATE TABLE `detail_pembayaran` (
@@ -52,12 +59,19 @@ CREATE TABLE `detail_pembayaran` (
   `jumlah` decimal(10,2) NOT NULL DEFAULT 1.00,
   `harga_satuan` decimal(12,2) NOT NULL,
   `subtotal` decimal(14,2) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ;
+
+--
+-- Dumping data untuk tabel `detail_pembayaran`
+--
+
+INSERT INTO `detail_pembayaran` (`id`, `pembayaran_id`, `jenis_item`, `layanan_id`, `obat_id`, `nama_item`, `jumlah`, `harga_satuan`, `subtotal`) VALUES
+(1, 1, 'layanan', 1, NULL, 'Konsultasi Dokter Umum', 1.00, 50000.00, 50000.00);
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `detail_resep`
+-- Struktur dari tabel `detail_resep`
 --
 
 CREATE TABLE `detail_resep` (
@@ -67,12 +81,12 @@ CREATE TABLE `detail_resep` (
   `jumlah` decimal(10,2) NOT NULL,
   `aturan_pakai` varchar(255) NOT NULL,
   `harga_satuan` decimal(12,2) NOT NULL DEFAULT 0.00
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ;
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `dokter`
+-- Struktur dari tabel `dokter`
 --
 
 CREATE TABLE `dokter` (
@@ -86,10 +100,17 @@ CREATE TABLE `dokter` (
   `created_at` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+--
+-- Dumping data untuk tabel `dokter`
+--
+
+INSERT INTO `dokter` (`id`, `user_id`, `nomor_sip`, `nama_lengkap`, `spesialisasi`, `nomor_telepon`, `aktif`, `created_at`) VALUES
+(1, 3, NULL, 'Dokter SIMAK', 'Dokter Umum', NULL, 1, '2026-12-06 12:16:58');
+
 -- --------------------------------------------------------
 
 --
--- Table structure for table `icd10_chapters`
+-- Struktur dari tabel `icd10_chapters`
 --
 
 CREATE TABLE `icd10_chapters` (
@@ -98,7 +119,7 @@ CREATE TABLE `icd10_chapters` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Dumping data for table `icd10_chapters`
+-- Dumping data untuk tabel `icd10_chapters`
 --
 
 INSERT INTO `icd10_chapters` (`nomor_bab`, `nama_bab`) VALUES
@@ -128,7 +149,7 @@ INSERT INTO `icd10_chapters` (`nomor_bab`, `nama_bab`) VALUES
 -- --------------------------------------------------------
 
 --
--- Table structure for table `icd10_codes`
+-- Struktur dari tabel `icd10_codes`
 --
 
 CREATE TABLE `icd10_codes` (
@@ -145,7 +166,7 @@ CREATE TABLE `icd10_codes` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Dumping data for table `icd10_codes`
+-- Dumping data untuk tabel `icd10_codes`
 --
 
 INSERT INTO `icd10_codes` (`id`, `level_kode`, `terminal`, `jenis_node`, `nomor_bab`, `kode_blok`, `kode_asli`, `kode`, `kode_tanpa_titik`, `deskripsi`) VALUES
@@ -12400,7 +12421,7 @@ INSERT INTO `icd10_codes` (`id`, `level_kode`, `terminal`, `jenis_node`, `nomor_
 -- --------------------------------------------------------
 
 --
--- Table structure for table `icd10_groups`
+-- Struktur dari tabel `icd10_groups`
 --
 
 CREATE TABLE `icd10_groups` (
@@ -12411,7 +12432,7 @@ CREATE TABLE `icd10_groups` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Dumping data for table `icd10_groups`
+-- Dumping data untuk tabel `icd10_groups`
 --
 
 INSERT INTO `icd10_groups` (`kode_awal`, `kode_akhir`, `nomor_bab`, `nama_blok`) VALUES
@@ -12682,7 +12703,7 @@ INSERT INTO `icd10_groups` (`kode_awal`, `kode_akhir`, `nomor_bab`, `nama_blok`)
 -- --------------------------------------------------------
 
 --
--- Table structure for table `jadwal_dokter`
+-- Struktur dari tabel `jadwal_dokter`
 --
 
 CREATE TABLE `jadwal_dokter` (
@@ -12693,12 +12714,23 @@ CREATE TABLE `jadwal_dokter` (
   `jam_selesai` time NOT NULL,
   `kuota_pasien` smallint(5) UNSIGNED NOT NULL DEFAULT 20,
   `aktif` tinyint(1) NOT NULL DEFAULT 1
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ;
+
+--
+-- Dumping data untuk tabel `jadwal_dokter`
+--
+
+INSERT INTO `jadwal_dokter` (`id`, `dokter_id`, `hari`, `jam_mulai`, `jam_selesai`, `kuota_pasien`, `aktif`) VALUES
+(1, 1, 1, '08:00:00', '14:00:00', 20, 1),
+(2, 1, 2, '08:00:00', '14:00:00', 20, 1),
+(3, 1, 3, '08:00:00', '14:00:00', 20, 1),
+(4, 1, 4, '08:00:00', '14:00:00', 20, 1),
+(5, 1, 5, '08:00:00', '14:00:00', 20, 1);
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `layanan`
+-- Struktur dari tabel `layanan`
 --
 
 CREATE TABLE `layanan` (
@@ -12711,10 +12743,20 @@ CREATE TABLE `layanan` (
   `created_at` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+--
+-- Dumping data untuk tabel `layanan`
+--
+
+INSERT INTO `layanan` (`id`, `kode_layanan`, `nama_layanan`, `deskripsi`, `tarif`, `aktif`, `created_at`) VALUES
+(1, 'LYN001', 'Konsultasi Dokter Umum', 'Pemeriksaan dan konsultasi dokter umum', 50000.00, 1, '2026-12-08 13:30:22'),
+(2, 'LYN002', 'Konsultasi Dokter Anak', 'Pemeriksaan dan konsultasi dokter anak', 75000.00, 1, '2026-12-08 13:30:22'),
+(3, 'LYN003', 'Perawatan Luka', 'Tindakan perawatan luka ringan', 40000.00, 1, '2026-12-08 13:30:22'),
+(4, 'LYN004', 'Injeksi', 'Tindakan penyuntikan', 25000.00, 1, '2026-12-08 13:30:22');
+
 -- --------------------------------------------------------
 
 --
--- Table structure for table `log_aktivitas`
+-- Struktur dari tabel `log_aktivitas`
 --
 
 CREATE TABLE `log_aktivitas` (
@@ -12728,10 +12770,22 @@ CREATE TABLE `log_aktivitas` (
   `created_at` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+--
+-- Dumping data untuk tabel `log_aktivitas`
+--
+
+INSERT INTO `log_aktivitas` (`id`, `user_id`, `aktivitas`, `nama_tabel`, `data_id`, `keterangan`, `ip_address`, `created_at`) VALUES
+(1, NULL, 'Registrasi pasien', 'users', 7, 'Dafa', '::1', '2026-12-08 13:47:38'),
+(2, 7, 'Pendaftaran mandiri pasien', 'pendaftaran', NULL, 'dokter 1, antrean 1', '::1', '2026-12-08 13:48:30'),
+(3, 3, 'Panggil pasien', 'pendaftaran', 1, NULL, '::1', '2026-12-08 13:50:09'),
+(4, 3, 'Finalisasi rekam medis', 'rekam_medis', 1, 'Invoice INV20261208-00001', '::1', '2026-12-08 13:52:09'),
+(5, 3, 'Simpan surat sakit', 'surat_sakit', 1, NULL, '::1', '2026-12-08 13:52:54'),
+(6, 5, 'Pembayaran lunas', 'pembayaran', 1, 'tunai 50000.00', '::1', '2026-12-08 13:54:18');
+
 -- --------------------------------------------------------
 
 --
--- Table structure for table `obat`
+-- Struktur dari tabel `obat`
 --
 
 CREATE TABLE `obat` (
@@ -12749,55 +12803,55 @@ CREATE TABLE `obat` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Dumping data for table `obat`
+-- Dumping data untuk tabel `obat`
 --
 
 INSERT INTO `obat` (`id`, `kode_obat`, `nama_obat`, `bentuk_sediaan`, `satuan`, `harga_jual`, `stok`, `stok_minimum`, `tanggal_kedaluwarsa`, `aktif`, `created_at`) VALUES
-(1, 'OBT001', 'Paracetamol 500 mg', 'Tablet', 'tablet', 0.00, 0.00, 0.00, NULL, 1, '2026-11-18 17:53:19'),
-(2, 'OBT002', 'Paracetamol 120 mg/5 mL', 'Sirup', 'botol', 0.00, 0.00, 0.00, NULL, 1, '2026-11-18 17:53:19'),
-(3, 'OBT003', 'Ibuprofen 200 mg', 'Tablet', 'tablet', 0.00, 0.00, 0.00, NULL, 1, '2026-11-18 17:53:19'),
-(4, 'OBT004', 'Ibuprofen 100 mg/5 mL', 'Sirup', 'botol', 0.00, 0.00, 0.00, NULL, 1, '2026-11-18 17:53:19'),
-(5, 'OBT005', 'Asam mefenamat 500 mg', 'Tablet', 'tablet', 0.00, 0.00, 0.00, NULL, 1, '2026-11-18 17:53:19'),
-(6, 'OBT006', 'Cetirizine 10 mg', 'Tablet', 'tablet', 0.00, 0.00, 0.00, NULL, 1, '2026-11-18 17:53:19'),
-(7, 'OBT007', 'Loratadine 10 mg', 'Tablet', 'tablet', 0.00, 0.00, 0.00, NULL, 1, '2026-11-18 17:53:19'),
-(8, 'OBT008', 'CTM 4 mg', 'Tablet', 'tablet', 0.00, 0.00, 0.00, NULL, 1, '2026-11-18 17:53:19'),
-(9, 'OBT009', 'Antasida DOEN', 'Tablet kunyah', 'tablet', 0.00, 0.00, 0.00, NULL, 1, '2026-11-18 17:53:19'),
-(10, 'OBT010', 'Antasida suspensi', 'Suspensi', 'botol', 0.00, 0.00, 0.00, NULL, 1, '2026-11-18 17:53:19'),
-(11, 'OBT011', 'Omeprazole 20 mg', 'Kapsul', 'kapsul', 0.00, 0.00, 0.00, NULL, 1, '2026-11-18 17:53:19'),
-(12, 'OBT012', 'Oralit', 'Serbuk sachet', 'sachet', 0.00, 0.00, 0.00, NULL, 1, '2026-11-18 17:53:19'),
-(13, 'OBT013', 'Zinc 20 mg', 'Tablet dispersibel', 'tablet', 0.00, 0.00, 0.00, NULL, 1, '2026-11-18 17:53:19'),
-(14, 'OBT014', 'Attapulgite', 'Tablet', 'tablet', 0.00, 0.00, 0.00, NULL, 1, '2026-11-18 17:53:19'),
-(15, 'OBT015', 'Loperamide 2 mg', 'Kapsul', 'kapsul', 0.00, 0.00, 0.00, NULL, 1, '2026-11-18 17:53:19'),
-(16, 'OBT016', 'Amlodipine 5 mg', 'Tablet', 'tablet', 0.00, 0.00, 0.00, NULL, 1, '2026-11-18 17:53:19'),
-(17, 'OBT017', 'Amlodipine 10 mg', 'Tablet', 'tablet', 0.00, 0.00, 0.00, NULL, 1, '2026-11-18 17:53:19'),
-(18, 'OBT018', 'Captopril 12,5 mg', 'Tablet', 'tablet', 0.00, 0.00, 0.00, NULL, 1, '2026-11-18 17:53:19'),
-(19, 'OBT019', 'Captopril 25 mg', 'Tablet', 'tablet', 0.00, 0.00, 0.00, NULL, 1, '2026-11-18 17:53:19'),
-(20, 'OBT020', 'Metformin 500 mg', 'Tablet', 'tablet', 0.00, 0.00, 0.00, NULL, 1, '2026-11-18 17:53:19'),
-(21, 'OBT021', 'Salbutamol 2 mg', 'Tablet', 'tablet', 0.00, 0.00, 0.00, NULL, 1, '2026-11-18 17:53:19'),
-(22, 'OBT022', 'Salbutamol inhaler', 'Inhaler', 'unit', 0.00, 0.00, 0.00, NULL, 1, '2026-11-18 17:53:19'),
-(23, 'OBT023', 'Ambroxol 30 mg', 'Tablet', 'tablet', 0.00, 0.00, 0.00, NULL, 1, '2026-11-18 17:53:19'),
-(24, 'OBT024', 'Ambroxol 15 mg/5 mL', 'Sirup', 'botol', 0.00, 0.00, 0.00, NULL, 1, '2026-11-18 17:53:19'),
-(25, 'OBT025', 'Guaifenesin', 'Sirup', 'botol', 0.00, 0.00, 0.00, NULL, 1, '2026-11-18 17:53:19'),
-(26, 'OBT026', 'Amoxicillin 500 mg', 'Kapsul', 'kapsul', 0.00, 0.00, 0.00, NULL, 1, '2026-11-18 17:53:19'),
-(27, 'OBT027', 'Amoxicillin 125 mg/5 mL', 'Serbuk sirup', 'botol', 0.00, 0.00, 0.00, NULL, 1, '2026-11-18 17:53:19'),
-(28, 'OBT028', 'Cefadroxil 500 mg', 'Kapsul', 'kapsul', 0.00, 0.00, 0.00, NULL, 1, '2026-11-18 17:53:19'),
-(29, 'OBT029', 'Metronidazole 500 mg', 'Tablet', 'tablet', 0.00, 0.00, 0.00, NULL, 1, '2026-11-18 17:53:19'),
-(30, 'OBT030', 'Dexamethasone 0,5 mg', 'Tablet', 'tablet', 0.00, 0.00, 0.00, NULL, 1, '2026-11-18 17:53:19'),
-(31, 'OBT031', 'Vitamin C 500 mg', 'Tablet', 'tablet', 0.00, 0.00, 0.00, NULL, 1, '2026-11-18 17:53:19'),
-(32, 'OBT032', 'Vitamin B kompleks', 'Tablet', 'tablet', 0.00, 0.00, 0.00, NULL, 1, '2026-11-18 17:53:19'),
-(33, 'OBT033', 'Multivitamin', 'Tablet', 'tablet', 0.00, 0.00, 0.00, NULL, 1, '2026-11-18 17:53:19'),
-(34, 'OBT034', 'Povidone iodine 10%', 'Larutan antiseptik', 'botol', 0.00, 0.00, 0.00, NULL, 1, '2026-11-18 17:53:19'),
-(35, 'OBT035', 'NaCl 0,9%', 'Larutan', 'botol', 0.00, 0.00, 0.00, NULL, 1, '2026-11-18 17:53:19'),
-(36, 'OBT036', 'Kasa steril', 'Perawatan luka', 'pak', 0.00, 0.00, 0.00, NULL, 1, '2026-11-18 17:53:19'),
-(37, 'OBT037', 'Plester luka', 'Perawatan luka', 'pak', 0.00, 0.00, 0.00, NULL, 1, '2026-11-18 17:53:19'),
-(38, 'OBT038', 'Salep antibiotik topikal', 'Salep', 'tube', 0.00, 0.00, 0.00, NULL, 1, '2026-11-18 17:53:19'),
-(39, 'OBT039', 'Hydrocortisone 1%', 'Krim', 'tube', 0.00, 0.00, 0.00, NULL, 1, '2026-11-18 17:53:19'),
-(40, 'OBT040', 'Calamine lotion', 'Losion', 'botol', 0.00, 0.00, 0.00, NULL, 1, '2026-11-18 17:53:19');
+(1, 'OBT001', 'Paracetamol 500 mg', 'Tablet', 'tablet', 5000.00, 100.00, 20.00, NULL, 1, '2026-11-18 17:53:19'),
+(2, 'OBT002', 'Paracetamol 120 mg/5 mL', 'Sirup', 'botol', 5000.00, 100.00, 20.00, NULL, 1, '2026-11-18 17:53:19'),
+(3, 'OBT003', 'Ibuprofen 200 mg', 'Tablet', 'tablet', 5000.00, 100.00, 20.00, NULL, 1, '2026-11-18 17:53:19'),
+(4, 'OBT004', 'Ibuprofen 100 mg/5 mL', 'Sirup', 'botol', 5000.00, 100.00, 20.00, NULL, 1, '2026-11-18 17:53:19'),
+(5, 'OBT005', 'Asam mefenamat 500 mg', 'Tablet', 'tablet', 5000.00, 100.00, 20.00, NULL, 1, '2026-11-18 17:53:19'),
+(6, 'OBT006', 'Cetirizine 10 mg', 'Tablet', 'tablet', 5000.00, 100.00, 20.00, NULL, 1, '2026-11-18 17:53:19'),
+(7, 'OBT007', 'Loratadine 10 mg', 'Tablet', 'tablet', 5000.00, 100.00, 20.00, NULL, 1, '2026-11-18 17:53:19'),
+(8, 'OBT008', 'CTM 4 mg', 'Tablet', 'tablet', 5000.00, 100.00, 20.00, NULL, 1, '2026-11-18 17:53:19'),
+(9, 'OBT009', 'Antasida DOEN', 'Tablet kunyah', 'tablet', 5000.00, 100.00, 20.00, NULL, 1, '2026-11-18 17:53:19'),
+(10, 'OBT010', 'Antasida suspensi', 'Suspensi', 'botol', 5000.00, 100.00, 20.00, NULL, 1, '2026-11-18 17:53:19'),
+(11, 'OBT011', 'Omeprazole 20 mg', 'Kapsul', 'kapsul', 5000.00, 100.00, 20.00, NULL, 1, '2026-11-18 17:53:19'),
+(12, 'OBT012', 'Oralit', 'Serbuk sachet', 'sachet', 5000.00, 100.00, 20.00, NULL, 1, '2026-11-18 17:53:19'),
+(13, 'OBT013', 'Zinc 20 mg', 'Tablet dispersibel', 'tablet', 5000.00, 100.00, 20.00, NULL, 1, '2026-11-18 17:53:19'),
+(14, 'OBT014', 'Attapulgite', 'Tablet', 'tablet', 5000.00, 100.00, 20.00, NULL, 1, '2026-11-18 17:53:19'),
+(15, 'OBT015', 'Loperamide 2 mg', 'Kapsul', 'kapsul', 5000.00, 100.00, 20.00, NULL, 1, '2026-11-18 17:53:19'),
+(16, 'OBT016', 'Amlodipine 5 mg', 'Tablet', 'tablet', 5000.00, 100.00, 20.00, NULL, 1, '2026-11-18 17:53:19'),
+(17, 'OBT017', 'Amlodipine 10 mg', 'Tablet', 'tablet', 5000.00, 100.00, 20.00, NULL, 1, '2026-11-18 17:53:19'),
+(18, 'OBT018', 'Captopril 12,5 mg', 'Tablet', 'tablet', 5000.00, 100.00, 20.00, NULL, 1, '2026-11-18 17:53:19'),
+(19, 'OBT019', 'Captopril 25 mg', 'Tablet', 'tablet', 5000.00, 100.00, 20.00, NULL, 1, '2026-11-18 17:53:19'),
+(20, 'OBT020', 'Metformin 500 mg', 'Tablet', 'tablet', 5000.00, 100.00, 20.00, NULL, 1, '2026-11-18 17:53:19'),
+(21, 'OBT021', 'Salbutamol 2 mg', 'Tablet', 'tablet', 5000.00, 100.00, 20.00, NULL, 1, '2026-11-18 17:53:19'),
+(22, 'OBT022', 'Salbutamol inhaler', 'Inhaler', 'unit', 5000.00, 100.00, 20.00, NULL, 1, '2026-11-18 17:53:19'),
+(23, 'OBT023', 'Ambroxol 30 mg', 'Tablet', 'tablet', 5000.00, 100.00, 20.00, NULL, 1, '2026-11-18 17:53:19'),
+(24, 'OBT024', 'Ambroxol 15 mg/5 mL', 'Sirup', 'botol', 5000.00, 100.00, 20.00, NULL, 1, '2026-11-18 17:53:19'),
+(25, 'OBT025', 'Guaifenesin', 'Sirup', 'botol', 5000.00, 100.00, 20.00, NULL, 1, '2026-11-18 17:53:19'),
+(26, 'OBT026', 'Amoxicillin 500 mg', 'Kapsul', 'kapsul', 5000.00, 100.00, 20.00, NULL, 1, '2026-11-18 17:53:19'),
+(27, 'OBT027', 'Amoxicillin 125 mg/5 mL', 'Serbuk sirup', 'botol', 5000.00, 100.00, 20.00, NULL, 1, '2026-11-18 17:53:19'),
+(28, 'OBT028', 'Cefadroxil 500 mg', 'Kapsul', 'kapsul', 5000.00, 100.00, 20.00, NULL, 1, '2026-11-18 17:53:19'),
+(29, 'OBT029', 'Metronidazole 500 mg', 'Tablet', 'tablet', 5000.00, 100.00, 20.00, NULL, 1, '2026-11-18 17:53:19'),
+(30, 'OBT030', 'Dexamethasone 0,5 mg', 'Tablet', 'tablet', 5000.00, 100.00, 20.00, NULL, 1, '2026-11-18 17:53:19'),
+(31, 'OBT031', 'Vitamin C 500 mg', 'Tablet', 'tablet', 5000.00, 100.00, 20.00, NULL, 1, '2026-11-18 17:53:19'),
+(32, 'OBT032', 'Vitamin B kompleks', 'Tablet', 'tablet', 5000.00, 100.00, 20.00, NULL, 1, '2026-11-18 17:53:19'),
+(33, 'OBT033', 'Multivitamin', 'Tablet', 'tablet', 5000.00, 100.00, 20.00, NULL, 1, '2026-11-18 17:53:19'),
+(34, 'OBT034', 'Povidone iodine 10%', 'Larutan antiseptik', 'botol', 5000.00, 100.00, 20.00, NULL, 1, '2026-11-18 17:53:19'),
+(35, 'OBT035', 'NaCl 0,9%', 'Larutan', 'botol', 5000.00, 100.00, 20.00, NULL, 1, '2026-11-18 17:53:19'),
+(36, 'OBT036', 'Kasa steril', 'Perawatan luka', 'pak', 5000.00, 100.00, 20.00, NULL, 1, '2026-11-18 17:53:19'),
+(37, 'OBT037', 'Plester luka', 'Perawatan luka', 'pak', 5000.00, 100.00, 20.00, NULL, 1, '2026-11-18 17:53:19'),
+(38, 'OBT038', 'Salep antibiotik topikal', 'Salep', 'tube', 5000.00, 100.00, 20.00, NULL, 1, '2026-11-18 17:53:19'),
+(39, 'OBT039', 'Hydrocortisone 1%', 'Krim', 'tube', 5000.00, 100.00, 20.00, NULL, 1, '2026-11-18 17:53:19'),
+(40, 'OBT040', 'Calamine lotion', 'Losion', 'botol', 5000.00, 100.00, 20.00, NULL, 1, '2026-11-18 17:53:19');
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `pasien`
+-- Struktur dari tabel `pasien`
 --
 
 CREATE TABLE `pasien` (
@@ -12818,10 +12872,17 @@ CREATE TABLE `pasien` (
   `updated_at` datetime DEFAULT NULL ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+--
+-- Dumping data untuk tabel `pasien`
+--
+
+INSERT INTO `pasien` (`id`, `user_id`, `nomor_rm`, `nik`, `nama_lengkap`, `tanggal_lahir`, `jenis_kelamin`, `golongan_darah`, `nomor_telepon`, `email`, `alamat`, `kontak_darurat`, `nomor_telepon_darurat`, `created_at`, `updated_at`) VALUES
+(1, 7, 'RM26120820951', '1231231231231231', 'Dafa Tabina Khanifaazmi', '2007-07-31', 'L', NULL, '012931823011', 'dafa123@gmail.com', 'Jln.Pahlawan', NULL, NULL, '2026-12-08 13:47:38', NULL);
+
 -- --------------------------------------------------------
 
 --
--- Table structure for table `pembayaran`
+-- Struktur dari tabel `pembayaran`
 --
 
 CREATE TABLE `pembayaran` (
@@ -12836,10 +12897,17 @@ CREATE TABLE `pembayaran` (
   `tanggal_bayar` datetime DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+--
+-- Dumping data untuk tabel `pembayaran`
+--
+
+INSERT INTO `pembayaran` (`id`, `pendaftaran_id`, `kasir_id`, `nomor_invoice`, `tanggal_transaksi`, `total`, `metode`, `status`, `tanggal_bayar`) VALUES
+(1, 1, 5, 'INV20261208-00001', '2026-12-08 13:52:09', 50000.00, 'tunai', 'lunas', '2026-12-08 13:54:18');
+
 -- --------------------------------------------------------
 
 --
--- Table structure for table `pendaftaran`
+-- Struktur dari tabel `pendaftaran`
 --
 
 CREATE TABLE `pendaftaran` (
@@ -12855,10 +12923,17 @@ CREATE TABLE `pendaftaran` (
   `created_at` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+--
+-- Dumping data untuk tabel `pendaftaran`
+--
+
+INSERT INTO `pendaftaran` (`id`, `pasien_id`, `dokter_id`, `jadwal_id`, `tanggal_kunjungan`, `nomor_antrean`, `keluhan_awal`, `status`, `dibuat_oleh`, `created_at`) VALUES
+(1, 1, 1, 2, '2026-12-08', 1, 'Pusing, demam', 'selesai', 7, '2026-12-08 13:48:30');
+
 -- --------------------------------------------------------
 
 --
--- Table structure for table `rekam_medis`
+-- Struktur dari tabel `rekam_medis`
 --
 
 CREATE TABLE `rekam_medis` (
@@ -12881,10 +12956,17 @@ CREATE TABLE `rekam_medis` (
   `updated_at` datetime DEFAULT NULL ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+--
+-- Dumping data untuk tabel `rekam_medis`
+--
+
+INSERT INTO `rekam_medis` (`id`, `pendaftaran_id`, `dokter_id`, `tekanan_darah`, `suhu_celsius`, `denyut_nadi`, `frekuensi_napas`, `berat_badan_kg`, `tinggi_badan_cm`, `keluhan_subjektif`, `pemeriksaan_objektif`, `rencana_tindakan`, `catatan_tambahan`, `status`, `diperiksa_pada`, `created_at`, `updated_at`) VALUES
+(1, 1, 1, '120/80', 38.0, NULL, NULL, NULL, NULL, 'Pusing, demam', NULL, NULL, NULL, 'final', '2026-12-08 13:52:09', '2026-12-08 13:50:14', '2026-12-08 13:52:09');
+
 -- --------------------------------------------------------
 
 --
--- Table structure for table `resep`
+-- Struktur dari tabel `resep`
 --
 
 CREATE TABLE `resep` (
@@ -12899,7 +12981,32 @@ CREATE TABLE `resep` (
 -- --------------------------------------------------------
 
 --
--- Table structure for table `users`
+-- Struktur dari tabel `surat_sakit`
+--
+
+CREATE TABLE `surat_sakit` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `rekam_medis_id` bigint(20) UNSIGNED NOT NULL,
+  `dokter_id` bigint(20) UNSIGNED NOT NULL,
+  `nomor_surat` varchar(40) NOT NULL,
+  `tanggal_mulai` date NOT NULL,
+  `tanggal_selesai` date NOT NULL,
+  `lama_hari` smallint(5) UNSIGNED NOT NULL,
+  `keterangan` text DEFAULT NULL,
+  `created_at` datetime NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data untuk tabel `surat_sakit`
+--
+
+INSERT INTO `surat_sakit` (`id`, `rekam_medis_id`, `dokter_id`, `nomor_surat`, `tanggal_mulai`, `tanggal_selesai`, `lama_hari`, `keterangan`, `created_at`) VALUES
+(1, 1, 1, 'SKS-20261208-00001', '2026-12-08', '2026-12-08', 1, NULL, '2026-12-08 13:52:54');
+
+-- --------------------------------------------------------
+
+--
+-- Struktur dari tabel `users`
 --
 
 CREATE TABLE `users` (
@@ -12915,11 +13022,23 @@ CREATE TABLE `users` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
+-- Dumping data untuk tabel `users`
+--
+
+INSERT INTO `users` (`id`, `nama_lengkap`, `username`, `password_hash`, `role`, `aktif`, `terakhir_login`, `created_at`, `updated_at`) VALUES
+(1, 'Administrator SIMAK', 'admin', '$2y$10$IxAf41TS7X4VzToeVzR7bOdf7mvActmODI2jhozzVWlP0BUfmnJ4O', 'admin', 1, '2026-12-08 13:55:14', '2026-12-05 23:21:02', '2026-12-08 13:55:14'),
+(2, 'Resepsionis SIMAK', 'resepsionis', '$2y$10$IxAf41TS7X4VzToeVzR7bOdf7mvActmODI2jhozzVWlP0BUfmnJ4O', 'resepsionis', 1, '2026-12-08 13:48:54', '2026-12-06 12:16:58', '2026-12-08 13:48:54'),
+(3, 'Dokter SIMAK', 'dokter', '$2y$10$IxAf41TS7X4VzToeVzR7bOdf7mvActmODI2jhozzVWlP0BUfmnJ4O', 'dokter', 1, '2026-12-08 13:50:02', '2026-12-06 12:16:58', '2026-12-08 13:50:02'),
+(4, 'Apoteker SIMAK', 'apoteker', '$2y$10$IxAf41TS7X4VzToeVzR7bOdf7mvActmODI2jhozzVWlP0BUfmnJ4O', 'apoteker', 1, '2026-12-08 13:55:55', '2026-12-06 12:16:58', '2026-12-08 13:55:55'),
+(5, 'Kasir SIMAK', 'kasir', '$2y$10$IxAf41TS7X4VzToeVzR7bOdf7mvActmODI2jhozzVWlP0BUfmnJ4O', 'kasir', 1, '2026-12-08 13:53:51', '2026-12-06 12:16:58', '2026-12-08 13:53:51'),
+(7, 'Dafa Tabina Khanifaazmi', 'Dafa', '$2y$10$J9Fb.85TyE2qSbzIH0goz.DQ4gZ8tWIa9iGhBvmelBLpfSNExd8Yy', 'pasien', 1, '2026-12-08 13:54:58', '2026-12-08 13:47:38', '2026-12-08 13:54:58');
+
+--
 -- Indexes for dumped tables
 --
 
 --
--- Indexes for table `detail_diagnosis`
+-- Indeks untuk tabel `detail_diagnosis`
 --
 ALTER TABLE `detail_diagnosis`
   ADD PRIMARY KEY (`id`),
@@ -12927,7 +13046,7 @@ ALTER TABLE `detail_diagnosis`
   ADD KEY `idx_diag_icd` (`icd10_code_id`);
 
 --
--- Indexes for table `detail_pembayaran`
+-- Indeks untuk tabel `detail_pembayaran`
 --
 ALTER TABLE `detail_pembayaran`
   ADD PRIMARY KEY (`id`),
@@ -12936,7 +13055,7 @@ ALTER TABLE `detail_pembayaran`
   ADD KEY `idx_detail_bayar_pembayaran` (`pembayaran_id`);
 
 --
--- Indexes for table `detail_resep`
+-- Indeks untuk tabel `detail_resep`
 --
 ALTER TABLE `detail_resep`
   ADD PRIMARY KEY (`id`),
@@ -12944,7 +13063,7 @@ ALTER TABLE `detail_resep`
   ADD KEY `idx_detail_resep_obat` (`obat_id`);
 
 --
--- Indexes for table `dokter`
+-- Indeks untuk tabel `dokter`
 --
 ALTER TABLE `dokter`
   ADD PRIMARY KEY (`id`),
@@ -12953,13 +13072,13 @@ ALTER TABLE `dokter`
   ADD KEY `idx_dokter_nama` (`nama_lengkap`);
 
 --
--- Indexes for table `icd10_chapters`
+-- Indeks untuk tabel `icd10_chapters`
 --
 ALTER TABLE `icd10_chapters`
   ADD PRIMARY KEY (`nomor_bab`);
 
 --
--- Indexes for table `icd10_codes`
+-- Indeks untuk tabel `icd10_codes`
 --
 ALTER TABLE `icd10_codes`
   ADD PRIMARY KEY (`id`),
@@ -12970,28 +13089,28 @@ ALTER TABLE `icd10_codes`
   ADD KEY `idx_icd_chapter` (`nomor_bab`);
 
 --
--- Indexes for table `icd10_groups`
+-- Indeks untuk tabel `icd10_groups`
 --
 ALTER TABLE `icd10_groups`
   ADD PRIMARY KEY (`kode_awal`),
   ADD KEY `idx_icd_group_chapter` (`nomor_bab`);
 
 --
--- Indexes for table `jadwal_dokter`
+-- Indeks untuk tabel `jadwal_dokter`
 --
 ALTER TABLE `jadwal_dokter`
   ADD PRIMARY KEY (`id`),
   ADD KEY `idx_jadwal_dokter_hari` (`dokter_id`,`hari`);
 
 --
--- Indexes for table `layanan`
+-- Indeks untuk tabel `layanan`
 --
 ALTER TABLE `layanan`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `kode_layanan` (`kode_layanan`);
 
 --
--- Indexes for table `log_aktivitas`
+-- Indeks untuk tabel `log_aktivitas`
 --
 ALTER TABLE `log_aktivitas`
   ADD PRIMARY KEY (`id`),
@@ -12999,7 +13118,7 @@ ALTER TABLE `log_aktivitas`
   ADD KEY `idx_log_tabel_data` (`nama_tabel`,`data_id`);
 
 --
--- Indexes for table `obat`
+-- Indeks untuk tabel `obat`
 --
 ALTER TABLE `obat`
   ADD PRIMARY KEY (`id`),
@@ -13007,7 +13126,7 @@ ALTER TABLE `obat`
   ADD KEY `idx_obat_nama` (`nama_obat`);
 
 --
--- Indexes for table `pasien`
+-- Indeks untuk tabel `pasien`
 --
 ALTER TABLE `pasien`
   ADD PRIMARY KEY (`id`),
@@ -13017,7 +13136,7 @@ ALTER TABLE `pasien`
   ADD KEY `idx_pasien_nama` (`nama_lengkap`);
 
 --
--- Indexes for table `pembayaran`
+-- Indeks untuk tabel `pembayaran`
 --
 ALTER TABLE `pembayaran`
   ADD PRIMARY KEY (`id`),
@@ -13027,7 +13146,7 @@ ALTER TABLE `pembayaran`
   ADD KEY `idx_bayar_tanggal_status` (`tanggal_transaksi`,`status`);
 
 --
--- Indexes for table `pendaftaran`
+-- Indeks untuk tabel `pendaftaran`
 --
 ALTER TABLE `pendaftaran`
   ADD PRIMARY KEY (`id`),
@@ -13038,7 +13157,7 @@ ALTER TABLE `pendaftaran`
   ADD KEY `idx_daftar_pasien` (`pasien_id`);
 
 --
--- Indexes for table `rekam_medis`
+-- Indeks untuk tabel `rekam_medis`
 --
 ALTER TABLE `rekam_medis`
   ADD PRIMARY KEY (`id`),
@@ -13046,7 +13165,7 @@ ALTER TABLE `rekam_medis`
   ADD KEY `idx_rm_dokter` (`dokter_id`);
 
 --
--- Indexes for table `resep`
+-- Indeks untuk tabel `resep`
 --
 ALTER TABLE `resep`
   ADD PRIMARY KEY (`id`),
@@ -13055,119 +13174,134 @@ ALTER TABLE `resep`
   ADD KEY `idx_resep_status` (`status`);
 
 --
--- Indexes for table `users`
+-- Indeks untuk tabel `surat_sakit`
+--
+ALTER TABLE `surat_sakit`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `uq_surat_rm` (`rekam_medis_id`),
+  ADD UNIQUE KEY `uq_surat_nomor` (`nomor_surat`),
+  ADD KEY `idx_surat_dokter` (`dokter_id`);
+
+--
+-- Indeks untuk tabel `users`
 --
 ALTER TABLE `users`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `username` (`username`);
 
 --
--- AUTO_INCREMENT for dumped tables
+-- AUTO_INCREMENT untuk tabel yang dibuang
 --
 
 --
--- AUTO_INCREMENT for table `detail_diagnosis`
+-- AUTO_INCREMENT untuk tabel `detail_diagnosis`
 --
 ALTER TABLE `detail_diagnosis`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
--- AUTO_INCREMENT for table `detail_pembayaran`
+-- AUTO_INCREMENT untuk tabel `detail_pembayaran`
 --
 ALTER TABLE `detail_pembayaran`
   MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT for table `detail_resep`
+-- AUTO_INCREMENT untuk tabel `detail_resep`
 --
 ALTER TABLE `detail_resep`
   MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT for table `dokter`
+-- AUTO_INCREMENT untuk tabel `dokter`
 --
 ALTER TABLE `dokter`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
--- AUTO_INCREMENT for table `icd10_codes`
+-- AUTO_INCREMENT untuk tabel `icd10_codes`
 --
 ALTER TABLE `icd10_codes`
   MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12722;
 
 --
--- AUTO_INCREMENT for table `jadwal_dokter`
+-- AUTO_INCREMENT untuk tabel `jadwal_dokter`
 --
 ALTER TABLE `jadwal_dokter`
   MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT for table `layanan`
+-- AUTO_INCREMENT untuk tabel `layanan`
 --
 ALTER TABLE `layanan`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
--- AUTO_INCREMENT for table `log_aktivitas`
+-- AUTO_INCREMENT untuk tabel `log_aktivitas`
 --
 ALTER TABLE `log_aktivitas`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
--- AUTO_INCREMENT for table `obat`
+-- AUTO_INCREMENT untuk tabel `obat`
 --
 ALTER TABLE `obat`
   MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=41;
 
 --
--- AUTO_INCREMENT for table `pasien`
+-- AUTO_INCREMENT untuk tabel `pasien`
 --
 ALTER TABLE `pasien`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
--- AUTO_INCREMENT for table `pembayaran`
+-- AUTO_INCREMENT untuk tabel `pembayaran`
 --
 ALTER TABLE `pembayaran`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
--- AUTO_INCREMENT for table `pendaftaran`
+-- AUTO_INCREMENT untuk tabel `pendaftaran`
 --
 ALTER TABLE `pendaftaran`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
--- AUTO_INCREMENT for table `rekam_medis`
+-- AUTO_INCREMENT untuk tabel `rekam_medis`
 --
 ALTER TABLE `rekam_medis`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
--- AUTO_INCREMENT for table `resep`
+-- AUTO_INCREMENT untuk tabel `resep`
 --
 ALTER TABLE `resep`
   MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT for table `users`
+-- AUTO_INCREMENT untuk tabel `surat_sakit`
+--
+ALTER TABLE `surat_sakit`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
+-- AUTO_INCREMENT untuk tabel `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
--- Constraints for dumped tables
+-- Ketidakleluasaan untuk tabel pelimpahan (Dumped Tables)
 --
 
 --
--- Constraints for table `detail_diagnosis`
+-- Ketidakleluasaan untuk tabel `detail_diagnosis`
 --
 ALTER TABLE `detail_diagnosis`
   ADD CONSTRAINT `fk_diag_icd` FOREIGN KEY (`icd10_code_id`) REFERENCES `icd10_codes` (`id`) ON UPDATE CASCADE,
   ADD CONSTRAINT `fk_diag_rm` FOREIGN KEY (`rekam_medis_id`) REFERENCES `rekam_medis` (`id`) ON UPDATE CASCADE;
 
 --
--- Constraints for table `detail_pembayaran`
+-- Ketidakleluasaan untuk tabel `detail_pembayaran`
 --
 ALTER TABLE `detail_pembayaran`
   ADD CONSTRAINT `fk_detail_bayar` FOREIGN KEY (`pembayaran_id`) REFERENCES `pembayaran` (`id`) ON UPDATE CASCADE,
@@ -13175,58 +13309,58 @@ ALTER TABLE `detail_pembayaran`
   ADD CONSTRAINT `fk_detail_obat` FOREIGN KEY (`obat_id`) REFERENCES `obat` (`id`) ON UPDATE CASCADE;
 
 --
--- Constraints for table `detail_resep`
+-- Ketidakleluasaan untuk tabel `detail_resep`
 --
 ALTER TABLE `detail_resep`
   ADD CONSTRAINT `fk_detail_resep_obat` FOREIGN KEY (`obat_id`) REFERENCES `obat` (`id`) ON UPDATE CASCADE,
   ADD CONSTRAINT `fk_detail_resep_resep` FOREIGN KEY (`resep_id`) REFERENCES `resep` (`id`) ON UPDATE CASCADE;
 
 --
--- Constraints for table `dokter`
+-- Ketidakleluasaan untuk tabel `dokter`
 --
 ALTER TABLE `dokter`
   ADD CONSTRAINT `fk_dokter_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON UPDATE CASCADE;
 
 --
--- Constraints for table `icd10_codes`
+-- Ketidakleluasaan untuk tabel `icd10_codes`
 --
 ALTER TABLE `icd10_codes`
   ADD CONSTRAINT `fk_icd_code_chapter` FOREIGN KEY (`nomor_bab`) REFERENCES `icd10_chapters` (`nomor_bab`) ON UPDATE CASCADE,
   ADD CONSTRAINT `fk_icd_code_group` FOREIGN KEY (`kode_blok`) REFERENCES `icd10_groups` (`kode_awal`) ON UPDATE CASCADE;
 
 --
--- Constraints for table `icd10_groups`
+-- Ketidakleluasaan untuk tabel `icd10_groups`
 --
 ALTER TABLE `icd10_groups`
   ADD CONSTRAINT `fk_icd_group_chapter` FOREIGN KEY (`nomor_bab`) REFERENCES `icd10_chapters` (`nomor_bab`) ON UPDATE CASCADE;
 
 --
--- Constraints for table `jadwal_dokter`
+-- Ketidakleluasaan untuk tabel `jadwal_dokter`
 --
 ALTER TABLE `jadwal_dokter`
   ADD CONSTRAINT `fk_jadwal_dokter` FOREIGN KEY (`dokter_id`) REFERENCES `dokter` (`id`) ON UPDATE CASCADE;
 
 --
--- Constraints for table `log_aktivitas`
+-- Ketidakleluasaan untuk tabel `log_aktivitas`
 --
 ALTER TABLE `log_aktivitas`
   ADD CONSTRAINT `fk_log_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 
 --
--- Constraints for table `pasien`
+-- Ketidakleluasaan untuk tabel `pasien`
 --
 ALTER TABLE `pasien`
   ADD CONSTRAINT `fk_pasien_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 
 --
--- Constraints for table `pembayaran`
+-- Ketidakleluasaan untuk tabel `pembayaran`
 --
 ALTER TABLE `pembayaran`
   ADD CONSTRAINT `fk_bayar_kasir` FOREIGN KEY (`kasir_id`) REFERENCES `users` (`id`) ON DELETE SET NULL ON UPDATE CASCADE,
   ADD CONSTRAINT `fk_bayar_pendaftaran` FOREIGN KEY (`pendaftaran_id`) REFERENCES `pendaftaran` (`id`) ON UPDATE CASCADE;
 
 --
--- Constraints for table `pendaftaran`
+-- Ketidakleluasaan untuk tabel `pendaftaran`
 --
 ALTER TABLE `pendaftaran`
   ADD CONSTRAINT `fk_daftar_dokter` FOREIGN KEY (`dokter_id`) REFERENCES `dokter` (`id`) ON UPDATE CASCADE,
@@ -13235,18 +13369,25 @@ ALTER TABLE `pendaftaran`
   ADD CONSTRAINT `fk_daftar_user` FOREIGN KEY (`dibuat_oleh`) REFERENCES `users` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 
 --
--- Constraints for table `rekam_medis`
+-- Ketidakleluasaan untuk tabel `rekam_medis`
 --
 ALTER TABLE `rekam_medis`
   ADD CONSTRAINT `fk_rm_dokter` FOREIGN KEY (`dokter_id`) REFERENCES `dokter` (`id`) ON UPDATE CASCADE,
   ADD CONSTRAINT `fk_rm_pendaftaran` FOREIGN KEY (`pendaftaran_id`) REFERENCES `pendaftaran` (`id`) ON UPDATE CASCADE;
 
 --
--- Constraints for table `resep`
+-- Ketidakleluasaan untuk tabel `resep`
 --
 ALTER TABLE `resep`
   ADD CONSTRAINT `fk_resep_dokter` FOREIGN KEY (`dokter_id`) REFERENCES `dokter` (`id`) ON UPDATE CASCADE,
   ADD CONSTRAINT `fk_resep_rm` FOREIGN KEY (`rekam_medis_id`) REFERENCES `rekam_medis` (`id`) ON UPDATE CASCADE;
+
+--
+-- Ketidakleluasaan untuk tabel `surat_sakit`
+--
+ALTER TABLE `surat_sakit`
+  ADD CONSTRAINT `fk_surat_dokter` FOREIGN KEY (`dokter_id`) REFERENCES `dokter` (`id`) ON UPDATE CASCADE,
+  ADD CONSTRAINT `fk_surat_rm` FOREIGN KEY (`rekam_medis_id`) REFERENCES `rekam_medis` (`id`) ON UPDATE CASCADE;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

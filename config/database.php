@@ -1,9 +1,9 @@
 <?php
 
-$host = "localhost";
-$user = "root";
-$pass = "";
-$db   = "sim_klinik"; // ganti bila nama database Anda berbeda
+$host = "sql305.infinityfree.com";
+$user = "if0_43711895";
+$pass = "bdE7QyO6k1vdx";
+$db   = "if0_43711895_sim_klinik";
 
 mysqli_report(MYSQLI_REPORT_OFF);
 
